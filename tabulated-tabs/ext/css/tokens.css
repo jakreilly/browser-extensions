@@ -1,0 +1,80 @@
+/* Three layers: primitive -> semantic -> component.
+   Accent, glass strength and tile size are set at runtime on :root by app.js. */
+
+:root {
+  /* ---------- Primitive ---------- */
+  --p-ink-950: 8 9 12;          /* RGB triplets for alpha control */
+  --p-ink-900: 16 18 24;
+  --p-ink-700: 44 48 58;
+  --p-paper-50: 246 244 240;
+  --p-paper-300: 200 198 194;
+  --p-gold-400: 201 164 106;    /* default accent, from the suit-and-tie palette */
+  --p-red-400: 240 110 100;
+  --p-green-400: 120 210 150;
+
+  --p-space-1: 4px;  --p-space-2: 8px;  --p-space-3: 12px;
+  --p-space-4: 16px; --p-space-5: 24px; --p-space-6: 32px; --p-space-7: 48px;
+
+  --p-radius-sm: 8px; --p-radius-md: 14px; --p-radius-lg: 20px; --p-radius-full: 999px;
+
+  --p-font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --p-font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --p-font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+
+  --p-text-xs: 11px; --p-text-sm: 13px; --p-text-md: 15px; --p-text-lg: 18px;
+  --p-text-xl: 24px; --p-text-display: 64px;
+
+  --p-ease: cubic-bezier(.2, .8, .2, 1);
+  --p-dur-fast: 120ms; --p-dur-med: 220ms;
+
+  /* ---------- Runtime knobs (overwritten by app.js) ---------- */
+  --accent-rgb: var(--p-gold-400);
+  --glass: 0.55;   /* 0..1 */
+  --tile: 64px;
+
+  /* ---------- Semantic ---------- */
+  --c-text: rgb(var(--p-paper-50));
+  --c-text-muted: rgb(var(--p-paper-300) / .78);
+  --c-accent: rgb(var(--accent-rgb));
+  --c-accent-soft: rgb(var(--accent-rgb) / .22);
+  --c-danger: rgb(var(--p-red-400));
+  --c-ok: rgb(var(--p-green-400));
+
+  /* Glass surface: legible on any photo because it carries its own dark base + blur. */
+  --surface-glass: rgb(var(--p-ink-950) / calc(.18 + var(--glass) * .5));
+  --surface-glass-strong: rgb(var(--p-ink-900) / calc(.55 + var(--glass) * .35));
+  --surface-blur: blur(calc(6px + var(--glass) * 18px)) saturate(1.3);
+  --border-glass: 1px solid rgb(255 255 255 / .12);
+  --shadow-float: 0 8px 30px rgb(0 0 0 / .35);
+  --text-shadow-on-photo: 0 1px 2px rgb(0 0 0 / .65), 0 0 18px rgb(0 0 0 / .35);
+  --focus-ring: 0 0 0 2px rgb(var(--p-ink-950)), 0 0 0 4px var(--c-accent);
+
+  /* ---------- Component ---------- */
+  --search-w: min(560px, 80vw);
+  --search-h: 44px;
+  --search-bg: var(--surface-glass);
+
+  --tile-size: var(--tile);
+  --tile-radius: var(--p-radius-md);
+  --tile-bg: var(--surface-glass);
+  --tile-bg-hover: rgb(255 255 255 / .16);
+  --tile-label: var(--p-text-xs);
+
+  --group-gap: var(--p-space-5);
+  --group-head-size: var(--p-text-xs);
+  --group-head-tracking: .14em;
+
+  --widget-bg: var(--surface-glass);
+  --widget-radius: var(--p-radius-lg);
+  --widget-pad: var(--p-space-4);
+  --meter-track: rgb(255 255 255 / .12);
+  --meter-fill: var(--c-accent);
+  --meter-h: 6px;
+
+  --drawer-w: min(520px, 92vw);
+  --drawer-bg: var(--surface-glass-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --p-dur-fast: 0ms; --p-dur-med: 0ms; }
+}

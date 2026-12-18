@@ -1,0 +1,12 @@
+# Wallpapers are your own pictures: they stay on your PC, never in the repo.
+*/ext/wallpapers/*
+!*/ext/wallpapers/.keep
+!*/ext/wallpapers/index.json
+
+# Packed builds
+*.zip
+*.crx
+*.pem
+
+.DS_Store
+Thumbs.db

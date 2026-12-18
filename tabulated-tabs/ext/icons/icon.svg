@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2030"/>
+      <stop offset="1" stop-color="#0a0c12"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2c48d"/>
+      <stop offset="1" stop-color="#b8904f"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <rect x="4.5" y="4.5" width="119" height="119" rx="27.5" fill="none" stroke="#ffffff" stroke-opacity=".12"/>
+  <!-- A folder tab over a 2x2 grid of tiles: grouped shortcuts -->
+  <path d="M26 38h24l6 7h46v0H26z" fill="url(#gold)" opacity=".55"/>
+  <rect x="26" y="45" width="34" height="27" rx="7" fill="url(#gold)"/>
+  <rect x="68" y="45" width="34" height="27" rx="7" fill="url(#gold)" opacity=".8"/>
+  <rect x="26" y="80" width="34" height="27" rx="7" fill="url(#gold)" opacity=".8"/>
+  <rect x="68" y="80" width="34" height="27" rx="7" fill="url(#gold)" opacity=".6"/>
+</svg>
