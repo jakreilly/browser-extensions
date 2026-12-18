@@ -10,7 +10,7 @@ Standalone browser extensions. Each one lives in its own folder, has no build st
 
 - **No tracking.** No analytics, no install or uninstall pages, no remote code, no remote fonts. Network calls are listed in the extension's README.
 - **Least permissions.** Ask only for what a feature uses, and say why in the README.
-- **No third-party code or art.** Nothing copied from other extensions. Pictures you add stay on your machine and are git-ignored.
+- **No third-party code or art.** Nothing copied from other extensions. Bundled art is original and made by a script in the extension's `tools/`. Pictures you add stay on your machine and are git-ignored.
 - **Plain web platform.** Manifest V3, ES modules, no framework, no bundler. Every file in `ext/` is what Chrome runs.
 
 ## Layout
@@ -19,6 +19,8 @@ Standalone browser extensions. Each one lives in its own folder, has no build st
 <extension>/
   README.md    install, use, permissions, network calls
   DESIGN.md    requirements, data model, trade-offs
+  docs/        screenshots
+  tools/       scripts that make bundled art
   ext/         the unpacked extension (manifest.json at its root)
 ```
 

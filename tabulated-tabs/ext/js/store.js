@@ -16,8 +16,8 @@ export const DEFAULTS = () => ({
   ],
   wallpaper: { mode: 'rotate', fixed: null, last: null, dim: 0.15, blur: 0, sources: { bundled: true, photo: true, still: true } },
   widgets: {
-    clock:   { on: true,  x: 0.86, y: 0.80 },
-    date:    { on: true,  x: 0.86, y: 0.74 },
+    clock:   { on: true,  x: 0.86, y: 0.85 },
+    date:    { on: true,  x: 0.86, y: 0.94 },
     system:  { on: false, x: 0.03, y: 0.72 },
     weather: { on: false, x: 0.03, y: 0.06 },
     notes:   { on: false, x: 0.98, y: 0.40 },

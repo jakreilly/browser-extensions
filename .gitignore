@@ -1,7 +1,9 @@
 # Wallpapers are your own pictures: they stay on your PC, never in the repo.
+# The one exception is the original default, drawn by tools/make-wallpaper.mjs.
 */ext/wallpapers/*
 !*/ext/wallpapers/.keep
 !*/ext/wallpapers/index.json
+!*/ext/wallpapers/abstract-dark.jpg
 
 # Packed builds
 *.zip

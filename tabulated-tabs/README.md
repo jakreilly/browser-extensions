@@ -2,6 +2,8 @@
 
 A new tab page for Chrome that keeps your shortcuts, sorts them into groups, and puts your own pictures and live widgets behind them.
 
+![Tabulated Tabs with weather, CPU and memory, notes, and clock widgets over the default wallpaper](docs/screenshot.jpg)
+
 - **Grouped shortcuts.** Make groups, rename them (double-click the name), collapse them, reorder them, and drag tiles between them. Custom icons are optional; otherwise Chrome's own cached site icon is used.
 - **Your wallpapers.** Upload photos, or drop images into `ext/wallpapers/`. Rotate, shuffle or keep one, with dim and blur.
 - **Video stills.** Open a video from your computer, step frame by frame, and save the frame as a wallpaper. Nothing is uploaded.
@@ -9,7 +11,7 @@ A new tab page for Chrome that keeps your shortcuts, sorts them into groups, and
 - **Look.** Accent colour, glass strength, tile size, search bar on or off.
 - **Backup.** Export and import everything, pictures included, as one JSON file.
 
-It ships with no pictures. Until you add some, the page shows a dark gradient.
+It ships with one picture: an original dark abstract wallpaper, drawn by code in [tools/make-wallpaper.mjs](tools/make-wallpaper.mjs) (run it with another seed for a variation). Turn off **Bundled** in Settings > Wallpapers to use only your own pictures.
 
 ## Install
 
