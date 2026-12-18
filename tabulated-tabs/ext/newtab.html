@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="wall" aria-hidden="true"></div>
+  <div id="veil" aria-hidden="true"></div>
+
+  <main id="stage">
+    <form id="search" role="search">
+      <input id="q" type="search" placeholder="Search the web" aria-label="Search the web" autocomplete="off">
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+      </button>
+    </form>
+    <section id="groups" aria-label="Shortcut groups"></section>
+  </main>
+
+  <div id="widgets" aria-label="Widgets"></div>
+
+  <div id="corner">
+    <button id="layoutBtn" class="icon-btn" type="button" title="Move widgets (L)" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 9 2 12l3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
+    </button>
+    <button id="settingsBtn" class="icon-btn" type="button" title="Settings (S)">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
+
+  <!-- Shortcut editor -->
+  <dialog id="scDialog" class="panel" aria-labelledby="scTitle">
+    <form id="scForm" method="dialog">
+      <h2 id="scTitle">Add shortcut</h2>
+      <label>Name <input id="scName" maxlength="32" required autocomplete="off"></label>
+      <label>Website <input id="scUrl" required autocomplete="off" spellcheck="false" placeholder="example.com"></label>
+      <label>Group <select id="scGroup"></select></label>
+      <div class="row">
+        <div id="scPreview" class="tile-icon" aria-hidden="true"></div>
+        <label class="grow">Custom icon (optional) <input id="scIcon" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+        <button id="scIconReset" type="button" class="text-btn" hidden>Use site icon</button>
+      </div>
+      <p id="scError" class="error" role="alert"></p>
+      <div class="actions">
+        <button id="scDelete" type="button" class="text-btn danger" hidden>Delete</button>
+        <span class="grow"></span>
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings drawer -->
+  <dialog id="drawer" class="panel drawer" aria-labelledby="drawerTitle">
+    <header class="drawer-head">
+      <h2 id="drawerTitle">Settings</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close settings">&times;</button>
+    </header>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="wallpapers" aria-selected="true">Wallpapers</button>
+      <button role="tab" data-tab="stills">Stills</button>
+      <button role="tab" data-tab="widgets">Widgets</button>
+      <button role="tab" data-tab="look">Look</button>
+      <button role="tab" data-tab="backup">Backup</button>
+    </nav>
+
+    <section data-pane="wallpapers">
+      <div class="row wrap">
+        <label>Mode
+          <select id="wpMode"><option value="rotate">Rotate each tab</option><option value="shuffle">Shuffle</option><option value="fixed">Keep one</option></select>
+        </label>
+        <label class="check"><input type="checkbox" id="srcBundled"> Bundled</label>
+        <label class="check"><input type="checkbox" id="srcPhoto"> My photos</label>
+        <label class="check"><input type="checkbox" id="srcStill"> Stills</label>
+      </div>
+      <div class="row wrap">
+        <label class="grow">Dim <input type="range" id="wpDim" min="0" max="0.8" step="0.05"></label>
+        <label class="grow">Blur <input type="range" id="wpBlur" min="0" max="20" step="1"></label>
+      </div>
+      <div class="row">
+        <label class="btn">Add photos <input id="wpUpload" type="file" accept="image/*" multiple hidden></label>
+        <span class="hint">Click a picture to keep it; right-click to remove your own.</span>
+      </div>
+      <div id="wpGrid" class="thumbs"></div>
+    </section>
+
+    <section data-pane="stills" hidden>
+      <p class="hint">Open a video from your PC, scrub to the frame you want, save it as a wallpaper. Nothing is uploaded.</p>
+      <label class="btn">Open video <input id="stVideo" type="file" accept="video/*" hidden></label>
+      <video id="stPlayer" controls muted playsinline hidden></video>
+      <div class="row" id="stControls" hidden>
+        <button id="stBack" type="button" class="btn ghost" title="Back one frame">&lsaquo; Frame</button>
+        <button id="stFwd" type="button" class="btn ghost" title="Forward one frame">Frame &rsaquo;</button>
+        <span class="grow"></span>
+        <button id="stGrab" type="button" class="btn">Save still</button>
+      </div>
+      <p id="stStatus" class="hint" role="status"></p>
+    </section>
+
+    <section data-pane="widgets" hidden>
+      <p class="hint">Turn widgets on and set their size. Press L (or the move button) to drag them; while moving, the mouse wheel over a widget resizes it.</p>
+      <div id="wgList" class="stack"></div>
+
+      <h3 class="sub">Clock</h3>
+      <label>Style <select id="wgClockStyle"></select></label>
+      <label class="check"><input type="checkbox" id="wg24h"> 24-hour clock</label>
+      <label class="check"><input type="checkbox" id="wgSeconds"> Show seconds</label>
+      <label class="check"><input type="checkbox" id="wgAmpm"> Show AM/PM</label>
+
+      <h3 class="sub">Date</h3>
+      <label>Format <select id="wgDateFormat"></select></label>
+
+      <h3 class="sub">Weather</h3>
+      <label>City <input id="wgCity" placeholder="e.g. Chicago" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" id="wgFahrenheit"> Fahrenheit</label>
+    </section>
+
+    <section data-pane="look" hidden>
+      <label>Theme
+        <select id="lkMode"><option value="dark">Dark</option><option value="light">Light (for bright wallpapers)</option><option value="auto">Match Windows</option></select>
+      </label>
+      <label>Font
+        <select id="lkFont"><option value="segoe">Segoe UI</option><option value="bahnschrift">Bahnschrift</option><option value="serif">Serif</option><option value="mono">Monospace</option></select>
+      </label>
+      <label>Accent <input type="color" id="lkAccent"></label>
+      <label>Glass strength <input type="range" id="lkGlass" min="0" max="1" step="0.05"></label>
+      <label>Tile size <input type="range" id="lkTile" min="44" max="96" step="4"></label>
+      <label class="check"><input type="checkbox" id="lkSearch"> Show search bar</label>
+      <label>Search with
+        <select id="lkEngine"><option value="default">Chrome's default engine</option><option value="google">Google</option><option value="duckduckgo">DuckDuckGo</option><option value="bing">Bing</option><option value="brave">Brave Search</option><option value="custom">Custom…</option></select>
+      </label>
+      <label id="lkEngineUrlRow" hidden>Custom search URL <input id="lkEngineUrl" placeholder="https://example.com/search?q=%s" autocomplete="off" spellcheck="false"></label>
+      <p id="lkEngineError" class="error" role="alert"></p>
+    </section>
+
+    <section data-pane="backup" hidden>
+      <p class="hint">Exports groups, settings and your own pictures as one JSON file.</p>
+      <div class="row">
+        <button id="bkExport" type="button" class="btn">Export</button>
+        <label class="btn ghost">Import <input id="bkImport" type="file" accept="application/json" hidden></label>
+      </div>
+      <p id="bkStatus" class="hint" role="status"></p>
+    </section>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
