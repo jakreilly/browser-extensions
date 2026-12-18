@@ -7,8 +7,10 @@ A new tab page for Chrome that keeps your shortcuts, sorts them into groups, and
 - **Grouped shortcuts.** Make groups, rename them (double-click the name), collapse them, reorder them, and drag tiles between them. Custom icons are optional; otherwise Chrome's own cached site icon is used.
 - **Your wallpapers.** Upload photos, or drop images into `ext/wallpapers/`. Rotate, shuffle or keep one, with dim and blur.
 - **Video stills.** Open a video from your computer, step frame by frame, and save the frame as a wallpaper. Nothing is uploaded.
-- **Widgets.** Clock, date, CPU and memory meters with a short history graph, weather, and notes. Drag them anywhere; positions are saved.
-- **Look.** Accent colour, glass strength, tile size, search bar on or off.
+- **Widgets.** Clock, date, CPU and memory meters with a short history graph, weather, and notes. Drag them anywhere and size each one from 60% to 200%; positions and sizes are saved.
+- **Clock and date.** Four clock styles (thin, regular, bold, monospace), 12 or 24 hours, seconds, AM/PM, and six date formats.
+- **Look.** Dark, light, or match Windows; four local fonts; accent colour, glass strength, tile size, search bar on or off.
+- **Search engine.** Chrome's default, Google, DuckDuckGo, Bing, Brave Search, or any https search address with `%s` for the words.
 - **Backup.** Export and import everything, pictures included, as one JSON file.
 
 It ships with one picture: an original dark abstract wallpaper, drawn by code in [tools/make-wallpaper.mjs](tools/make-wallpaper.mjs) (run it with another seed for a variation). Turn off **Bundled** in Settings > Wallpapers to use only your own pictures.
@@ -25,6 +27,7 @@ It ships with one picture: an original dark abstract wallpaper, drawn by code in
 |---|---|
 | Settings | Gear (top right), `S`, or right-click empty space |
 | Move widgets | Arrows button or `L`, then drag; `L` again to lock |
+| Resize a widget | Settings > Widgets slider, or the mouse wheel over it while moving widgets |
 | Next wallpaper | `W` |
 | Focus search | `/` |
 | Rename a group | Double-click its name (or focus it and press F2) |
@@ -33,6 +36,8 @@ It ships with one picture: an original dark abstract wallpaper, drawn by code in
 | Add wallpapers | Settings > Wallpapers > Add photos, or drop images in `ext/wallpapers/` |
 | Make a still | Settings > Stills > Open video, pause on a frame, Save still |
 | Weather | Settings > Widgets > type a city |
+| Clock style, date format | Settings > Widgets |
+| Theme, font, search engine | Settings > Look |
 
 ## Permissions
 
@@ -45,7 +50,7 @@ It ships with one picture: an original dark abstract wallpaper, drawn by code in
 
 ## Network calls
 
-Only the weather widget goes online, and only when it is turned on: [Open-Meteo](https://open-meteo.com/) for the forecast and city lookup. No key, no account, no cookies. Nothing else leaves your computer.
+Only the weather widget goes online, and only when it is turned on: [Open-Meteo](https://open-meteo.com/) for the forecast and city lookup. No key, no account, no cookies. Searches go to the engine you pick, the same as typing in the address bar. Nothing else leaves your computer.
 
 ## Limits
 

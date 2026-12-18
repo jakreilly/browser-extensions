@@ -11,25 +11,46 @@ export const WIDGETS = {
   notes:   { label: 'Notes' },
 };
 
+export const CLOCK_STYLES = { thin: 'Thin', regular: 'Regular', bold: 'Bold', mono: 'Monospace' };
+
+// Date formats. Labels are drawn from today's date in Settings, so each option shows what it looks like.
+export const DATE_FORMATS = {
+  long:    { weekday: 'long', month: 'long', day: 'numeric' },
+  full:    { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' },
+  short:   { weekday: 'short', month: 'short', day: 'numeric' },
+  numeric: { year: 'numeric', month: '2-digit', day: '2-digit' },
+  iso:     null,                                   // 2026-12-18
+  weekday: { weekday: 'long' },
+};
+export function formatDate(d, key) {
+  if (key === 'iso') return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return new Intl.DateTimeFormat(undefined, DATE_FORMATS[key] || DATE_FORMATS.long).format(d);
+}
+
+export const SCALE = { min: 0.6, max: 2, step: 0.1 };
+const clampScale = v => Math.round(Math.min(SCALE.max, Math.max(SCALE.min, v)) * 10) / 10;
+
 // Each mount returns a cleanup function. Timers pause while the tab is hidden.
 const mounts = {
   clock(node, state) {
-    const t = el('div', 'w-clock');
+    const o = state.widgetOpts;
+    const t = el('div', 'w-clock style-' + (CLOCK_STYLES[o.clockStyle] ? o.clockStyle : 'thin'));
     node.append(t);
+    const pad = n => String(n).padStart(2, '0');
     const tick = () => {
-      const d = new Date(), h24 = state.widgetOpts.h24;
-      const h = h24 ? String(d.getHours()).padStart(2, '0') : (d.getHours() % 12 || 12);
-      t.replaceChildren(`${h}:${String(d.getMinutes()).padStart(2, '0')}`);
-      if (!h24) t.append(el('small', null, d.getHours() >= 12 ? 'PM' : 'AM'));
+      const d = new Date();
+      const h = o.h24 ? pad(d.getHours()) : (d.getHours() % 12 || 12);
+      t.replaceChildren(`${h}:${pad(d.getMinutes())}`);
+      if (o.seconds) t.append(el('span', 'sec', ':' + pad(d.getSeconds())));
+      if (!o.h24 && o.ampm) t.append(el('small', null, d.getHours() >= 12 ? 'PM' : 'AM'));
     };
     return every(tick, 1000);
   },
 
-  date(node) {
+  date(node, state) {
     const t = el('div', 'w-date');
     node.append(t);
-    const fmt = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
-    return every(() => { t.textContent = fmt.format(new Date()); }, 30_000);
+    return every(() => { t.textContent = formatDate(new Date(), state.widgetOpts.dateFormat); }, 30_000);
   },
 
   system(node) {
@@ -139,10 +160,14 @@ export function initWidgets(state) {
     node.style.top = Math.round(cfg.y * Math.max(0, innerHeight - r.height)) + 'px';
   }
 
+  // Size: a scale transform from the top-left corner, so positions and drag maths stay in screen pixels.
+  function applyScale(node, cfg) { node.style.transform = (cfg.scale ?? 1) === 1 ? '' : `scale(${cfg.scale})`; }
+
   function mount(type) {
     const cfg = state.widgets[type]; const def = WIDGETS[type];
     const node = el('div', 'widget w-' + type + (def.bare ? ' bare' : ''));
     node.dataset.type = type;
+    applyScale(node, cfg);
     layer.append(node);
     const stop = mounts[type](node, state);
     live.set(type, { node, stop });
@@ -160,6 +185,14 @@ export function initWidgets(state) {
       };
       node.onpointerup = () => { node.onpointermove = node.onpointerup = null; save(state); };
     };
+    // In layout mode the mouse wheel resizes a widget.
+    node.onwheel = e => {
+      if (!document.body.classList.contains('layout')) return;
+      e.preventDefault();
+      cfg.scale = clampScale((cfg.scale ?? 1) + (e.deltaY < 0 ? SCALE.step : -SCALE.step));
+      applyScale(node, cfg); place(node, cfg); save(state);
+      onScale?.(type, cfg.scale);
+    };
   }
 
   function unmount(type) { const w = live.get(type); if (!w) return; w.stop(); w.node.remove(); live.delete(type); }
@@ -172,8 +205,13 @@ export function initWidgets(state) {
     }
   }
   function remount(type) { if (live.has(type)) { unmount(type); mount(type); } }
+  function rescale(type, v) {
+    const cfg = state.widgets[type]; cfg.scale = clampScale(v); save(state);
+    const w = live.get(type); if (w) { applyScale(w.node, cfg); place(w.node, cfg); }
+  }
+  let onScale;   // Settings listens so its sliders follow wheel changes
 
   addEventListener('resize', () => live.forEach((w, type) => place(w.node, state.widgets[type])));
   sync();
-  return { sync, remount };
+  return { sync, remount, rescale, onScale: fn => { onScale = fn; } };
 }

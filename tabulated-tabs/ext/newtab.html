@@ -102,18 +102,39 @@
     </section>
 
     <section data-pane="widgets" hidden>
+      <p class="hint">Turn widgets on and set their size. Press L (or the move button) to drag them; while moving, the mouse wheel over a widget resizes it.</p>
       <div id="wgList" class="stack"></div>
-      <label>Weather city <input id="wgCity" placeholder="e.g. Chicago" autocomplete="off"></label>
-      <label class="check"><input type="checkbox" id="wgFahrenheit"> Fahrenheit</label>
+
+      <h3 class="sub">Clock</h3>
+      <label>Style <select id="wgClockStyle"></select></label>
       <label class="check"><input type="checkbox" id="wg24h"> 24-hour clock</label>
-      <p class="hint">Press L or the move button to drag widgets around.</p>
+      <label class="check"><input type="checkbox" id="wgSeconds"> Show seconds</label>
+      <label class="check"><input type="checkbox" id="wgAmpm"> Show AM/PM</label>
+
+      <h3 class="sub">Date</h3>
+      <label>Format <select id="wgDateFormat"></select></label>
+
+      <h3 class="sub">Weather</h3>
+      <label>City <input id="wgCity" placeholder="e.g. Chicago" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" id="wgFahrenheit"> Fahrenheit</label>
     </section>
 
     <section data-pane="look" hidden>
+      <label>Theme
+        <select id="lkMode"><option value="dark">Dark</option><option value="light">Light (for bright wallpapers)</option><option value="auto">Match Windows</option></select>
+      </label>
+      <label>Font
+        <select id="lkFont"><option value="segoe">Segoe UI</option><option value="bahnschrift">Bahnschrift</option><option value="serif">Serif</option><option value="mono">Monospace</option></select>
+      </label>
       <label>Accent <input type="color" id="lkAccent"></label>
       <label>Glass strength <input type="range" id="lkGlass" min="0" max="1" step="0.05"></label>
       <label>Tile size <input type="range" id="lkTile" min="44" max="96" step="4"></label>
       <label class="check"><input type="checkbox" id="lkSearch"> Show search bar</label>
+      <label>Search with
+        <select id="lkEngine"><option value="default">Chrome's default engine</option><option value="google">Google</option><option value="duckduckgo">DuckDuckGo</option><option value="bing">Bing</option><option value="brave">Brave Search</option><option value="custom">Custom…</option></select>
+      </label>
+      <label id="lkEngineUrlRow" hidden>Custom search URL <input id="lkEngineUrl" placeholder="https://example.com/search?q=%s" autocomplete="off" spellcheck="false"></label>
+      <p id="lkEngineError" class="error" role="alert"></p>
     </section>
 
     <section data-pane="backup" hidden>

@@ -16,17 +16,27 @@ export const DEFAULTS = () => ({
   ],
   wallpaper: { mode: 'rotate', fixed: null, last: null, dim: 0.15, blur: 0, sources: { bundled: true, photo: true, still: true } },
   widgets: {
-    clock:   { on: true,  x: 0.86, y: 0.85 },
-    date:    { on: true,  x: 0.86, y: 0.94 },
-    system:  { on: false, x: 0.03, y: 0.72 },
-    weather: { on: false, x: 0.03, y: 0.06 },
-    notes:   { on: false, x: 0.98, y: 0.40 },
+    clock:   { on: true,  x: 0.86, y: 0.85, scale: 1 },
+    date:    { on: true,  x: 0.86, y: 0.94, scale: 1 },
+    system:  { on: false, x: 0.03, y: 0.72, scale: 1 },
+    weather: { on: false, x: 0.03, y: 0.06, scale: 1 },
+    notes:   { on: false, x: 0.98, y: 0.40, scale: 1 },
   },
-  widgetOpts: { city: '', lat: null, lon: null, fahrenheit: true, h24: false, notes: '' },
-  theme: { accent: '#c9a46a', glass: 0.55, tile: 64, search: true },
+  widgetOpts: {
+    city: '', lat: null, lon: null, fahrenheit: true, notes: '',
+    h24: false, seconds: false, ampm: true, clockStyle: 'thin',   // thin | regular | bold | mono
+    dateFormat: 'long',                                             // see DATE_FORMATS in widgets.js
+  },
+  theme: {
+    accent: '#c9a46a', glass: 0.55, tile: 64, search: true,
+    mode: 'dark',          // dark | light | auto (follows Windows)
+    font: 'segoe',         // segoe | bahnschrift | serif | mono (local fonts only)
+    engine: 'default',     // default (Chrome's) | google | duckduckgo | bing | brave | custom
+    engineUrl: '',         // custom engine, https URL with %s for the query
+  },
 });
 
-function merge(base, saved) {
+export function merge(base, saved) {
   if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return saved ?? base;
   const out = { ...base };
   for (const k of Object.keys(saved)) {

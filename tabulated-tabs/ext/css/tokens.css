@@ -48,6 +48,9 @@
   --shadow-float: 0 8px 30px rgb(0 0 0 / .35);
   --text-shadow-on-photo: 0 1px 2px rgb(0 0 0 / .65), 0 0 18px rgb(0 0 0 / .35);
   --focus-ring: 0 0 0 2px rgb(var(--p-ink-950)), 0 0 0 4px var(--c-accent);
+  --c-fill-subtle: rgb(255 255 255 / .07);   /* inputs, ghost buttons, empty thumbs */
+  --c-option-bg: rgb(var(--p-ink-900));
+  --c-page: rgb(var(--p-ink-950));
 
   /* ---------- Component ---------- */
   --search-w: min(560px, 80vw);
@@ -74,6 +77,26 @@
   --drawer-w: min(520px, 92vw);
   --drawer-bg: var(--surface-glass-strong);
 }
+
+/* Light theme: set by app.js as <html data-theme="light"> (chosen, or "auto" with a light Windows theme).
+   Text that sits straight on the wallpaper turns dark too, so it suits bright wallpapers. */
+:root[data-theme="light"] {
+  --c-text: rgb(var(--p-ink-900));
+  --c-text-muted: rgb(var(--p-ink-700) / .82);
+  --surface-glass: rgb(var(--p-paper-50) / calc(.3 + var(--glass) * .45));
+  --surface-glass-strong: rgb(var(--p-paper-50) / calc(.72 + var(--glass) * .23));
+  --border-glass: 1px solid rgb(0 0 0 / .1);
+  --shadow-float: 0 8px 30px rgb(0 0 0 / .14);
+  --text-shadow-on-photo: 0 1px 2px rgb(255 255 255 / .7), 0 0 18px rgb(255 255 255 / .45);
+  --focus-ring: 0 0 0 2px rgb(var(--p-paper-50)), 0 0 0 4px var(--c-accent);
+  --c-fill-subtle: rgb(0 0 0 / .06);
+  --c-option-bg: rgb(var(--p-paper-50));
+  --c-page: rgb(var(--p-paper-50));
+  --tile-bg-hover: rgb(255 255 255 / .6);
+  --meter-track: rgb(0 0 0 / .12);
+  color-scheme: light;
+}
+:root { color-scheme: dark; }
 
 @media (prefers-reduced-motion: reduce) {
   :root { --p-dur-fast: 0ms; --p-dur-med: 0ms; }

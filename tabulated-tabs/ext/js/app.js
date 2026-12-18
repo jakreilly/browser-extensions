@@ -2,7 +2,7 @@ import { load } from './store.js';
 import { next as nextWallpaper, applyLook } from './wallpaper.js';
 import { initShortcuts } from './shortcuts.js';
 import { initWidgets } from './widgets.js';
-import { initSettings, applyTheme } from './settings.js';
+import { initSettings, applyTheme, searchUrl } from './settings.js';
 
 const state = await load();
 applyTheme(state);
@@ -13,12 +13,15 @@ const shortcuts = initShortcuts(state);
 const widgets = initWidgets(state);
 const settings = initSettings(state, { shortcuts, widgets });
 
-// Search with Chrome's default engine (falls back to Google when previewed outside the extension).
+// Search with the engine picked in Settings > Look, or Chrome's default engine
+// (Google when previewed outside the extension).
 document.getElementById('search').onsubmit = e => {
   e.preventDefault();
   const text = document.getElementById('q').value.trim();
   if (!text) return;
-  if (typeof chrome !== 'undefined' && chrome.search?.query) chrome.search.query({ text, disposition: 'CURRENT_TAB' });
+  const url = searchUrl(state.theme, text);
+  if (url) location.href = url;
+  else if (typeof chrome !== 'undefined' && chrome.search?.query) chrome.search.query({ text, disposition: 'CURRENT_TAB' });
   else location.href = 'https://www.google.com/search?q=' + encodeURIComponent(text);
 };
 
